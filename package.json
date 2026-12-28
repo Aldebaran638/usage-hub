@@ -1,0 +1,18 @@
+{
+  "name": "@aldebaran638/usage-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only AI usage ledger and provider quota observer for Pi Mobile.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}
