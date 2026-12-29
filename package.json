@@ -1,15 +1,39 @@
 {
   "name": "@aldebaran638/usage-hub",
   "version": "0.1.0",
-  "private": true,
-  "description": "Read-only AI usage ledger and provider quota observer for Pi Mobile.",
+  "description": "Read-only AI usage ledger and provider quota observer used by Aldera.",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.18"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./ledger": {
+      "types": "./dist/ledger.d.ts",
+      "import": "./dist/ledger.js"
+    },
+    "./quota": {
+      "types": "./dist/quota.d.ts",
+      "import": "./dist/quota.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "plugin.json"
+  ],
   "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
     "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
